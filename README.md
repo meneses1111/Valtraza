@@ -4,6 +4,12 @@ Aplicación web para gestionar servicios de mantenimiento y reparación de compu
 
 El cliente consulta con un código de seguimiento y no necesita cuenta. Administrador y técnico ingresan con cuentas activadas y permisos propios.
 
+## Cómo explorar el proyecto
+
+- [Abrir la demo web](https://valtraza-validacion.vercel.app/) y recorrer la consulta de servicios por código.
+- [Consultar la guía por rol](docs/uso/README.md) para ver cómo trabajan administración y técnicos desde la recepción del equipo hasta el cierre.
+- [Revisar la versión 1.2.0](https://github.com/meneses1111/Valtraza/releases/tag/v1.2.0) para ver las reglas de cierre y la evidencia de pruebas de esa entrega.
+
 ## Documentación
 
 La [ERS definitiva 1.1 y los documentos de diseño](documentacion/README.md) están disponibles en el repositorio para contrastarlos con la implementación.
