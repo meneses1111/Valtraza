@@ -6,7 +6,7 @@
         <title>Arquitectura y patrones · Valtraza | Documentación técnica y guía de uso</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 6.2.5">
+        <meta name="generator" content="HonKit 8.1.0">
         <meta name="author" content="Equipo ValleTech">
         
         
@@ -20,11 +20,7 @@
                 
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-fontsettings/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -57,7 +53,7 @@
     </head>
     <body>
         
-<div class="book honkit-cloak">
+<div class="book honkit-cloak font-size-2 font-family-1">
     <div class="book-summary">
         
             
@@ -507,8 +503,7 @@
 <th>Ubicación y función</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Presentación</td>
 <td><code>resources/views</code>, componentes Blade y recursos de <code>public/assets</code></td>
 </tr>
@@ -528,8 +523,7 @@
 <td>Datos</td>
 <td>PostgreSQL; esquema, restricciones e índices de <code>database</code></td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Las capas de lógica y acceso a datos forman el modelo de MVC. La autorización se exige en rutas y solicitudes; las operaciones sobre un servicio vuelven a comprobar al encargado dentro de la transacción.</p>
 <table>
 <thead>
@@ -538,8 +532,7 @@
 <th>Responsabilidad e interfaces utilizadas</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Clientes y equipos</td>
 <td>Clientes, computadores e historial; ofrece RegistroClientesEquipos</td>
 </tr>
@@ -563,8 +556,7 @@
 <td>Consulta y seguimiento</td>
 <td>SupervisionServicios y ConsultaPublica agregan lecturas de Servicios y LecturaAvance</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Servicios no depende de Mantenimientos y reparaciones. La condición de completar con diagnóstico se resuelve en la operación de trabajo técnico, evitando una dependencia circular. La consulta pública obtiene el computador mediante la relación del servicio y construye una salida con campos permitidos. En supervisión, el controlador consulta también el listado de técnicos para el filtro. La ficha del cliente combina los datos del equipo con <code>HistorialEquipos</code> desde la capa de control.</p>
 <table>
 <thead>
@@ -573,8 +565,7 @@
 <th>Aplicación concreta</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>MVC</td>
 <td>Separación de vistas, controladores y modelo</td>
 </tr>
@@ -610,12 +601,11 @@
 <td>Estado</td>
 <td>Clases Pendiente, EnCurso y Completado para aplicar el estado del servicio</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>Los detalles del cambio de estado, el historial del computador y la asignación están en <a href="../uso/trabajo-tecnico.html">Trabajo técnico</a>. El <a href="analisis-gitdiagram.html">análisis de GitDiagram</a> explica cómo comparar el grafo público con estas responsabilidades y contiene la vista de referencia por rol.</p>
 <p>Los observers emiten <code>ServicioActualizado</code> al confirmar la transacción. La pantalla que guarda redirige al detalle y las demás vistas muestran el estado al volver a consultarse.</p>
 <h2 id="vista-de-módulos">Vista de módulos</h2>
-<p><img src="../assets/modulos.svg" alt="Seis módulos y sus dependencias de consumo"></img></p>
+<p><img src="../assets/modulos.svg" alt="Seis módulos y sus dependencias de consumo"></p>
 <p>La vista resume las dependencias principales entre módulos. La composición de supervisión y de la ficha del cliente se realiza en el controlador. El administrador y el técnico usan rutas autenticadas. El cliente consulta por código en una ruta pública.</p>
 
                                 
@@ -657,80 +647,34 @@
         
     </div>
 
-    <script>
-        var gitbook = gitbook || [];
-        gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Arquitectura y patrones","level":"1.2","depth":1,"next":{"title":"Base de datos","level":"1.2.1","depth":2,"path":"base-de-datos/modelo.md","ref":"base-de-datos/modelo.md","articles":[]},"previous":{"title":"Requisitos y alcance","level":"1.1.2","depth":2,"path":"requisitos/README.md","ref":"requisitos/README.md","articles":[]},"articles":[{"title":"Base de datos","level":"1.2.1","depth":2,"path":"base-de-datos/modelo.md","ref":"base-de-datos/modelo.md","articles":[]},{"title":"Análisis de GitDiagram","level":"1.2.2","depth":2,"path":"arquitectura/analisis-gitdiagram.md","ref":"arquitectura/analisis-gitdiagram.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Equipo ValleTech","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Valtraza | Documentación técnica y guía de uso","language":"es","gitbook":"*","description":"Equipo ValleTech: instalación, uso, arquitectura, seguridad y evidencias de pruebas de Valtraza."},"file":{"path":"arquitectura/README.md","mtime":"2026-11-26T23:34:31.056Z","type":"markdown"},"gitbook":{"version":"6.2.5","time":"2026-11-26T23:34:35.173Z"},"basePath":"..","book":{"language":""}});
-        });
-    </script>
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Arquitectura y patrones","level":"1.2","depth":1,"next":{"title":"Base de datos","level":"1.2.1","depth":2,"path":"base-de-datos/modelo.md","ref":"base-de-datos/modelo.md","articles":[]},"previous":{"title":"Requisitos y alcance","level":"1.1.2","depth":2,"path":"requisitos/README.md","ref":"requisitos/README.md","articles":[]},"articles":[{"title":"Base de datos","level":"1.2.1","depth":2,"path":"base-de-datos/modelo.md","ref":"base-de-datos/modelo.md","articles":[]},{"title":"Análisis de GitDiagram","level":"1.2.2","depth":2,"path":"arquitectura/analisis-gitdiagram.md","ref":"arquitectura/analisis-gitdiagram.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Equipo ValleTech","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Valtraza | Documentación técnica y guía de uso","language":"es","gitbook":"*","description":"Equipo ValleTech: instalación, uso, arquitectura, seguridad y evidencias de pruebas de Valtraza."},"file":{"path":"arquitectura/README.md","mtime":"2026-12-07T02:29:17.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-07T02:29:27.954Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
     <noscript>
-        <style>
-            .honkit-cloak {
-                display: block !important;
-            }
-        </style>
+        <link rel="stylesheet" href="../gitbook/noscript.css">
     </noscript>
-    <script>
-        // Restore sidebar state as critical path for prevent layout shift
-        function __init__getSidebarState(defaultValue){
-            var baseKey = "";
-            var key = baseKey + ":sidebar";
-            try {
-                var value = localStorage[key];
-                if (value === undefined) {
-                    return defaultValue;
-                }
-                var parsed = JSON.parse(value);
-                return parsed == null ? defaultValue : parsed;
-            } catch (e) {
-                return defaultValue;
-            }
-        }
-        function __init__restoreLastSidebarState() {
-            var isMobile = window.matchMedia("(max-width: 600px)").matches;
-            if (isMobile) {
-                // Init last state if not mobile
-                return;
-            }
-            var sidebarState = __init__getSidebarState(true);
-            var book = document.querySelector(".book");
-            // Show sidebar if it enabled
-            if (sidebarState && book) {
-                book.classList.add("without-animation", "with-summary");
-            }
-        }
-
-        try {
-            __init__restoreLastSidebarState();
-        } finally {
-            var book = document.querySelector(".book");
-            book.classList.remove("honkit-cloak");
-        }
-    </script>
-    <script src="../gitbook/gitbook.js"></script>
-    <script src="../gitbook/theme.js"></script>
+    
+    <script src="../gitbook/boot.js"></script>
+    
+    <script src="../gitbook/gitbook.js" defer></script>
+    <script src="../gitbook/theme.js" defer></script>
     
         
-        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/@honkit/honkit-plugin-fontsettings/fontsettings.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
         
     
 
