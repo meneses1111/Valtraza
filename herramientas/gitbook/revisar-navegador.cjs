@@ -50,7 +50,8 @@ async function run() {
             }
             await page.goto(origin + '/index.html', { waitUntil: 'networkidle0' });
             await Promise.all([
-                page.waitForNavigation({ waitUntil: 'networkidle0' }),
+                page.waitForFunction(() => location.pathname.includes('/instalacion/') &&
+                    document.querySelector('.markdown-section h1')?.textContent.includes('Instalación')),
                 page.evaluate(() => {
                     const navigation = [...document.querySelectorAll('.summary a')].find(link => link.textContent.includes('Instalación y operación'));
                     if (!navigation) throw new Error('No aparece Instalación en el índice del tema.');
