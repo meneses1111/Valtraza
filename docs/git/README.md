@@ -20,11 +20,11 @@ El [estado de los ciclos](../pruebas/estado-y-evidencias.md) reúne los resultad
 
 ## Construcción del GitBook
 
-Las fuentes están en `docs`. `SUMMARY.md` define la navegación y `book.json` configura el contenido. El generador es HonKit 6.2.5, fijado en `herramientas/gitbook/package-lock.json`, compatible con la estructura de GitBook. El Node de esta herramienta está separado del entorno PHP de la aplicación.
+Las fuentes están en `docs`. `SUMMARY.md` define la navegación y `book.json` configura el contenido. El generador es HonKit 8.1.0, fijado en `herramientas/gitbook/package-lock.json`, compatible con la estructura de GitBook. El Node de esta herramienta está separado del entorno PHP de la aplicación.
 
 ### Comprobación automática
 
-El workflow **Revisar GitBook** comprueba fuentes y enlaces internos, compila el libro con HonKit 6.2.5 y Node 24 LTS y revisa el HTML generado. Después abre las páginas con Chrome en 1366 × 768 y 1920 × 1080, tanto en la raíz como bajo `/Valtraza/`, y guarda el informe de navegación. Se comprueba también el acceso directo a `index.html` sin depender de redirecciones del servidor.
+El workflow **Revisar GitBook** comprueba fuentes y enlaces internos, compila el libro con HonKit 8.1.0 y Node 24 LTS y revisa el HTML generado. Después abre las páginas con Chrome en 1366 × 768 y 1920 × 1080, tanto en la raíz como bajo `/Valtraza/`, y guarda el informe de navegación. Se comprueba también el acceso directo a `index.html` sin depender de redirecciones del servidor.
 
 Si termina correctamente, en la ejecución de GitHub Actions aparece el artefacto **gitbook-vista-previa-SHA**, que contiene el sitio estático, y el artefacto de validación. Para abrir la vista previa, extraer el sitio en una carpeta y servirla con un servidor HTTP local; la búsqueda y la navegación del tema no deben evaluarse mediante `file://`.
 

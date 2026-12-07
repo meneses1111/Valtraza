@@ -99,7 +99,9 @@ def main():
     if config.get('gitbook'):
         ERRORS.append('El libro no debe forzar el runtime retirado de GitBook Legacy.')
     package = json.loads((ROOT / 'herramientas/gitbook/package.json').read_text(encoding='utf-8'))
-    if package.get('dependencies', {}).get('honkit') != '6.2.5':
+    lock = json.loads((ROOT / 'herramientas/gitbook/package-lock.json').read_text(encoding='utf-8'))
+    honkit = package.get('dependencies', {}).get('honkit')
+    if not honkit or honkit != lock.get('packages', {}).get('node_modules/honkit', {}).get('version'):
         ERRORS.append('El generador debe mantener la versión HonKit auditada.')
     for svg in (DOCS / 'assets').glob('*.svg'):
         ElementTree.parse(svg)
