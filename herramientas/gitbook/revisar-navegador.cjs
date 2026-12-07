@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { crearServidor } = require('./vista-previa.cjs');
+const { version } = require('honkit/package.json');
 const puppeteer = require(path.join(process.env.GITBOOK_BROWSER_MODULES, 'puppeteer-core'));
 const root = path.resolve(__dirname, '../..');
 const book = path.join(root, '_book');
@@ -49,7 +50,8 @@ async function run() {
             }
             await page.goto(origin + '/index.html', { waitUntil: 'networkidle0' });
             await Promise.all([
-                page.waitForNavigation({ waitUntil: 'networkidle0' }),
+                page.waitForFunction(() => location.pathname.includes('/instalacion/') &&
+                    document.querySelector('.markdown-section h1')?.textContent.includes('Instalación')),
                 page.evaluate(() => {
                     const navigation = [...document.querySelectorAll('.summary a')].find(link => link.textContent.includes('Instalación y operación'));
                     if (!navigation) throw new Error('No aparece Instalación en el índice del tema.');
@@ -60,7 +62,7 @@ async function run() {
             if (errors.length) throw new Error('Errores JavaScript: ' + JSON.stringify(errors));
             await page.close();
         }
-        fs.writeFileSync(path.join(destination, 'resultado.json'), JSON.stringify({ generador: 'honkit', version: '6.2.5', ruta_base: basePath, paginas: pages.length, comprobaciones: results.length, indice_navegable: true, resultados: results }, null, 2));
+        fs.writeFileSync(path.join(destination, 'resultado.json'), JSON.stringify({ generador: 'honkit', version, ruta_base: basePath, paginas: pages.length, comprobaciones: results.length, indice_navegable: true, resultados: results }, null, 2));
         console.log(`GitBook: ${pages.length} páginas, ${results.length} comprobaciones en Chrome y navegación del índice correctas.`);
     } finally {
         await browser.close();

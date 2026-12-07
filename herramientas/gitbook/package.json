@@ -7,7 +7,7 @@
     "node": ">=24 <27"
   },
   "dependencies": {
-    "honkit": "6.2.5"
+    "honkit": "8.1.0"
   },
   "devDependencies": {
     "puppeteer-core": "25.17.0"

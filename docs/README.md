@@ -32,7 +32,7 @@ El alcance acordado está en la **ERS definitiva 1.1**, con RF01–RF14 y RNF01�
 | Interfaz | Blade y Bootstrap 5.3; recursos locales |
 | Servidor de referencia | Nginx con HTTPS; Herd en el entorno Windows de pruebas |
 | Pruebas | PHPUnit, Unit y Feature, más recorridos y evidencias de Luis |
-| Documentación | Formato GitBook, generado con HonKit 6.2.5 y publicado desde GitHub Actions |
+| Documentación | Formato GitBook, generado con HonKit 8.1.0 y publicado desde GitHub Actions |
 
 ## Equipo ValleTech
 
